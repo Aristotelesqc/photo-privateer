@@ -135,8 +135,8 @@ def test_scan_worker_persistence_error_isolation_and_counter_consistency(repos, 
     lib = lib_repo.create(path=str(sample_images_dir), name="WorkerIsolationTest")
     indexer.index_library(lib.id)
     images, _ = img_repo.list_images(library_id=lib.id)
-    assert len(images) > 0
-    test_img = images[0]
+    test_img = next((img for img in images if img.filename == "mountain_landscape.jpg"), None)
+    assert test_img is not None
 
     # Create a scan session
     session = usage_repo.create_scan_session(
